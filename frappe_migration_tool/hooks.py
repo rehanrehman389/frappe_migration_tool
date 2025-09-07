@@ -5,6 +5,26 @@ app_description = "This is a Frappe app to help with a zero-downtime migration p
 app_email = "rehanrehman389@gmail.com"
 app_license = "mit"
 
+
+# Run dual_write after insert
+doc_events = {
+    "Sales Invoice": {
+        "after_insert": "frappe_migration_tool.migration_hooks.dual_write",
+        "on_update": "frappe_migration_tool.migration_hooks.dual_write_on_update",
+    },
+    "Payment Entry": {
+        "after_insert": "frappe_migration_tool.migration_hooks.dual_write",
+        "on_update": "frappe_migration_tool.migration_hooks.dual_write_on_update",
+    }
+}
+
+scheduler_events = {
+    "cron": {
+        "0 * * * *": [
+            "frappe_migration_tool.migration_hooks.run_shadow_read_sampling"
+        ]
+    }
+}
 # Apps
 # ------------------
 
